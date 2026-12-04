@@ -29,11 +29,13 @@ FORGE_GENERATOR = "szl-vertical-forge/0.2.3"
 FORGE_SOURCE_REVISION = "67a3cf2d6281035af237a6f97486069a345d496b"
 # The native renderer includes its helper/constant closure, not just derive_forge.
 # Approved from a11oy@58a0e102e8ebc0b35af86be3ec2de3b6c4e41d66 (#2819).
+# Design-system assets re-pinned 2026-12-04 from reviewed a11oy#4081
+# (1bb747c56203, 2026-12-02: fine-pointer target floor 44px, kit-source parity).
 NATIVE_RENDERER_SHA256 = "254c1118dcb2eebbcc00f7578cc4b4df461ad2392f257c4528bb44f74a265fcb"
 NATIVE_ASSETS_SHA256 = {
     "scripts/hf_vertical_native.css": "9433a100fa8e3e06f52cfbc328d5d9fd7b6779604bab179870c31924aa324f78",
-    "console/assets/szl/szl-design-system.css": "da310be5cbe23dfc4054d1bb07e5b37e1a62a510e43902171e217af5c1ff0ec7",
-    "console/assets/szl/SOURCE.json": "967a77235227f1d75852fb61873e46336e67403cbc0e7e12b141e31c83fbd93d",
+    "console/assets/szl/szl-design-system.css": "fc1706e3cc3cab6027317d108f1d6fe5b6e3bdddfee483f04e44f3b078f7f89a",
+    "console/assets/szl/SOURCE.json": "b243c96a93ab5b78e8093ae08e098ce051c8f61b6e45b90a9ebdce32fba36924",
     "console/assets/szl/orbit-v2/szl-icon-32.svg": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6",
     "console/assets/szl/orbit-v2/UPSTREAM.json": "074387dccc27954841cbe1f39cf8937aae5e6e0a2eba2107a7374df4fe286583",
 }
