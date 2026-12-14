@@ -26,6 +26,10 @@ short_description: Public-records underwriting. Not an MLS.
 <!-- /szl:header -->
 
 
+## Scope and data boundary
+
+This repository is for public-records underwriting, not an MLS. The stated scope names public assessor, FEMA letter, and tract ACS RATE data. Non-clinical status and any patient-data or PHI policy are UNKNOWN because the excerpt does not state them.
+
 ## Source and presentation ownership
 
 The Terra product source is this repository. The shared Assurance core lives in
@@ -69,3 +73,12 @@ Canonical GitHub: [szl-holdings/szl-real-estate](https://github.com/szl-holdings
 Operator kernel: [szl-holdings/szl-sovereign-os](https://github.com/szl-holdings/szl-sovereign-os).
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+## What this is NOT
+
+- It is not affiliated with Zillow, CoStar, or HouseCanary and is not a Zestimate.
+- The three selectable parcels are modeled fixtures without validated real BBLs; their PLUTO assessment is UNAVAILABLE.
+- NYC PLUTO is MEASURED only after one exact BBL and tract match, validated numeric records, and a retained source hash; tract samples cannot become parcel facts.
+- Nassau has no PLUTO; unit occupancy and energy are UNAVAILABLE.
+- MLS and lockbox operations fail closed; actuation (offer, listing, close) is ROADMAP.
+- Models, formulas, and market signals never authorize; receipts are STRUCTURAL-ONLY.
