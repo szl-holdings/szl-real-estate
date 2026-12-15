@@ -47,7 +47,9 @@ FORGE_HEADER_FIELDS = (
 # helper dependencies remain reviewed. Comments/formatting do not affect AST.
 # The immutable base is bound byte-for-byte. Future semantic changes require a
 # new contract review, not a candidate-derived digest or a wider allowlist.
-OVERLAY_AST_SHA256 = "6e8f13d5d8abe8ead4cb43b6599c19265229a44f1ee28fdcbe0dc261f3a07ef8"
+# Re-reviewed 2026-12-14: a11oy#4201 (fe6f150926) estate-card banner overlay,
+# re-admitted upstream by lyte-lattice LAP119 (c2d83c7f27). Digest computed on 3.12.
+OVERLAY_AST_SHA256 = "ead1477b3e57280c2a80595072829230bc767f12ac00e570eb1e6e7a9cddc31a"
 BASE_IMPLEMENTATION_SHA256 = "2d160b98cdac57d07177aa2fce71a3413ec7201e3de76a3aa63e7193513a27a5"
 PRESENTATION_SOURCE = PUBLISHER_REPO + ":" + PUBLISHER_IMPLEMENTATION
 
