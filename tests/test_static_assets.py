@@ -85,7 +85,7 @@ class StaticAssets(unittest.TestCase):
                 status, _, body = get(self.base, "/")
                 self.assertEqual(status, 200)
                 markup = Markup(); markup.feed(body.decode())
-                self.assertTrue({"szl-space-hologram.css", "szl-space-hologram.js"} <= markup.local)
+                self.assertLessEqual({"szl-space-hologram.css", "szl-space-hologram.js"}, markup.local)
                 pending = list(markup.local)
                 seen = set()
                 while pending:
