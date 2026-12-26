@@ -56,6 +56,7 @@ class DelegationTests(unittest.TestCase):
                  "from hf_publish_vertical_flagships_v4_impl import main")
         for target, fixture in (
             (verifier.PUBLISHER_IMPLEMENTATION, "terra_overlay_v4.txt"),
+            (verifier.OVERLAY_RUNTIME, "terra_overlay_runtime.txt"),
             (verifier.PUBLISHER_BASE_IMPLEMENTATION, "terra_base_v4.txt"),
             (verifier.PUBLISHER_NATIVE_IMPLEMENTATION, "terra_native_v1.txt"),
         ):
@@ -138,6 +139,24 @@ class DelegationTests(unittest.TestCase):
                 with patch.object(verifier, "exact_sha", return_value="a" * 40):
                     with self.assertRaisesRegex(ValueError, "canonical publisher workflow"):
                         verifier.verify(self.source, self.governance, self.publisher)
+
+    def test_shared_overlay_guard_cannot_change(self):
+        overlay = self.publisher / verifier.PUBLISHER_IMPLEMENTATION
+        original = overlay.read_text(encoding="utf-8")
+        guard = "if repo_id == SENTRA_REPOSITORY and path in _sentra_khipu_module.RUNTIME_PATHS:"
+        self.assertIn(guard, original)
+        overlay.write_text(original.replace(guard, "if False:"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "canonical Terra overlay"):
+            self.verify()
+
+    def test_loaded_runtime_is_bound_and_its_changes_are_rejected(self):
+        receipt = self.verify()
+        self.assertEqual(receipt["publisher_files_sha256"][verifier.OVERLAY_RUNTIME],
+                         verifier.OVERLAY_RUNTIME_SHA256)
+        runtime = self.publisher / verifier.OVERLAY_RUNTIME
+        runtime.write_bytes(runtime.read_bytes() + b"\n# changed\n")
+        with self.assertRaisesRegex(ValueError, "overlay runtime dependency"):
+            self.verify()
 
     def test_overlay_must_keep_proof_controls(self):
         overlay = self.publisher / verifier.PUBLISHER_IMPLEMENTATION

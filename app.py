@@ -13,6 +13,11 @@ from szl_re.underwrite import PARCELS, run_parcel
 from szl_space_brain import anatomy, substrate_status
 
 ROOT = Path(__file__).resolve().parent
+STATIC_ASSETS = {
+    "/szl-space-hologram.css": ("szl-space-hologram.css", "text/css; charset=utf-8"),
+    "/szl-space-hologram-base.css": ("szl-space-hologram-base.css", "text/css; charset=utf-8"),
+    "/szl-space-hologram.js": ("szl-space-hologram.js", "application/javascript; charset=utf-8"),
+}
 
 
 def _health_payload(brain: dict) -> dict:
@@ -47,12 +52,23 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self._cors()
         self.end_headers()
         self.wfile.write(raw)
 
     def do_GET(self):
-        path = urlparse(self.path).path.rstrip("/") or "/"
+        raw_path = urlparse(self.path).path
+        if raw_path in STATIC_ASSETS:
+            filename, mime = STATIC_ASSETS[raw_path]
+            try:
+                raw = (ROOT / filename).read_bytes()
+            except OSError:
+                self._send(503, json.dumps({"ok": False, "error": "STATIC_ASSET_UNAVAILABLE"}).encode(), "application/json")
+                return
+            self._send(200, raw, mime)
+            return
+        path = raw_path.rstrip("/") or "/"
         if path == "/healthz":
             # Liveness only: the process is serving. A degraded substrate is
             # reported in the body but must not get a serving process restarted.

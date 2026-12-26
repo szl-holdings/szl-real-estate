@@ -47,9 +47,12 @@ FORGE_HEADER_FIELDS = (
 # helper dependencies remain reviewed. Comments/formatting do not affect AST.
 # The immutable base is bound byte-for-byte. Future semantic changes require a
 # new contract review, not a candidate-derived digest or a wider allowlist.
-# Re-reviewed 2026-12-14: a11oy#4201 (fe6f150926) estate-card banner overlay,
-# re-admitted upstream by lyte-lattice LAP119 (c2d83c7f27). Digest computed on 3.12.
-OVERLAY_AST_SHA256 = "ead1477b3e57280c2a80595072829230bc767f12ac00e570eb1e6e7a9cddc31a"
+# Reviewed a11oy#4484 (0af9d4fb4072e7e11c52038ab8ef8176ab587954), Python 3.12.10.
+# The new render path is Sentra-only, but the shared overlay loads this
+# helper on import. Bind its complete bytes without executing the publisher.
+OVERLAY_AST_SHA256 = "39d87cbef283639b07cf4c55d9af0d12d6582f13f3626f1d6c0e2826d068ee2b"
+OVERLAY_RUNTIME = "scripts/hf_sentra_khipu_runtime.py"
+OVERLAY_RUNTIME_SHA256 = "cbbcffa66bad1b4937b1ae80ac1e8273708b467f679004b6f14749a41e6cf0b6"
 BASE_IMPLEMENTATION_SHA256 = "2d160b98cdac57d07177aa2fce71a3413ec7201e3de76a3aa63e7193513a27a5"
 PRESENTATION_SOURCE = PUBLISHER_REPO + ":" + PUBLISHER_IMPLEMENTATION
 
@@ -237,6 +240,7 @@ def verify(source: Path, governance: Path, publisher: Path) -> dict:
             PUBLISHER_WORKFLOW,
             PUBLISHER_ENTRYPOINT,
             PUBLISHER_IMPLEMENTATION,
+            OVERLAY_RUNTIME,
             PUBLISHER_BASE_IMPLEMENTATION,
             PUBLISHER_NATIVE_IMPLEMENTATION,
             *NATIVE_ASSETS_SHA256,
@@ -279,6 +283,8 @@ def verify(source: Path, governance: Path, publisher: Path) -> dict:
         publisher_files[PUBLISHER_IMPLEMENTATION].decode("utf-8"),
         publisher_files[PUBLISHER_NATIVE_IMPLEMENTATION].decode("utf-8"),
     )
+    if digest(publisher_files[OVERLAY_RUNTIME]) != OVERLAY_RUNTIME_SHA256:
+        raise ValueError("shared publisher overlay runtime dependency changed")
     if any(digest(publisher_files[path]) != expected for path, expected in NATIVE_ASSETS_SHA256.items()):
         raise ValueError("canonical Terra native renderer assets changed from reviewed source")
     forge_verification = verify_forge_bundle(publisher_files)
