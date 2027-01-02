@@ -1,5 +1,6 @@
 [project]
 name = "szl-re"
+classifiers = ["Programming Language :: Python :: 3", "Intended Audience :: Developers", "Operating System :: OS Independent"]
 version = "0.1.0"
 description = "SZL Real Estate — public-records underwriting. Not an MLS."
 readme = "README.md"
